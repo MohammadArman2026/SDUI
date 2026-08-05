@@ -1,0 +1,1349 @@
+{
+  "version": 1,
+  "screenId": "cars24_home",
+  "components": [
+    {
+      "id": "home_root",
+      "type": "Column",
+      "style": {
+        "background": "#F3F4F8",
+        "width": { "type": "fill" },
+        "height": { "type": "fill" }
+      },
+      "children": [
+        {
+          "id": "header",
+          "type": "Column",
+          "style": {
+            "background": "#4B2EFF",
+            "padding": { "start": 16, "end": 16, "top": 20, "bottom": 12 },
+            "width": { "type": "fill" }
+          },
+          "children": [
+            {
+              "id": "search",
+              "type": "SearchBar",
+              "props": { "placeholder": "Search Tata, Honda, BMW…", "query": "" },
+              "style": {
+                "width": { "type": "fill" },
+                "cornerRadius": { "all": 14 },
+                "background": "#FFFFFF",
+                "elevation": 2
+              },
+              "action": { "type": "navigate", "route": "search", "params": { "q": "tata" } }
+            },
+            { "id": "header_spacer", "type": "Spacer", "props": { "size": 14 } },
+            {
+              "id": "top_tabs",
+              "type": "Tabs",
+              "props": {
+                "selectedIndex": 0,
+                "tabs": [
+                  { "id": "tab_all", "title": "All", "content": [] },
+                  { "id": "tab_buy", "title": "Buy used car", "content": [] },
+                  { "id": "tab_sell", "title": "Sell car", "content": [] },
+                  { "id": "tab_loans", "title": "Loans", "content": [] }
+                ]
+              },
+              "action": { "type": "analytics", "event": "home_tab_selected" }
+            }
+          ]
+        },
+        {
+          "id": "feed",
+          "type": "LazyColumn",
+          "props": { "spacing": 22 },
+          "style": {
+            "width": { "type": "fill" },
+            "weight": 1,
+            "padding": { "bottom": 12 }
+          },
+          "children": [
+            {
+              "id": "buy_rail",
+              "type": "LazyRow",
+              "props": { "spacing": 14 },
+              "style": {
+                "padding": { "horizontal": 16, "top": 18 },
+                "width": { "type": "fill" }
+              },
+              "children": [
+                {
+                  "id": "buy_all",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "exact", "value": 168 },
+                    "height": { "type": "exact", "value": 168 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "buy/all" },
+                  "children": [
+                    {
+                      "id": "buy_all_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80",
+                        "contentDescription": "All used cars"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "buy_all_title",
+                      "type": "Text",
+                      "props": { "text": "All used cars", "color": "#FFFFFF", "fontSize": 15 },
+                      "style": {
+                        "background": "#CC002E7A",
+                        "padding": { "all": 10 },
+                        "alignment": "BottomStart",
+                        "width": { "type": "fill" },
+                        "cornerRadius": { "all": 0 }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "buy_budget",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "exact", "value": 168 },
+                    "height": { "type": "exact", "value": 168 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "buy/budget" },
+                  "children": [
+                    {
+                      "id": "buy_budget_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80",
+                        "contentDescription": "Budget cars"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "buy_budget_title",
+                      "type": "Text",
+                      "props": { "text": "Budget used cars", "color": "#FFFFFF", "fontSize": 15 },
+                      "style": {
+                        "background": "#CC002E7A",
+                        "padding": { "all": 10 },
+                        "alignment": "BottomStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "buy_premium",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "exact", "value": 168 },
+                    "height": { "type": "exact", "value": 168 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "buy/premium" },
+                  "children": [
+                    {
+                      "id": "buy_premium_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=800&q=80",
+                        "contentDescription": "Premium cars"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "buy_premium_title",
+                      "type": "Text",
+                      "props": { "text": "Premium used cars", "color": "#FFFFFF", "fontSize": 15 },
+                      "style": {
+                        "background": "#CC002E7A",
+                        "padding": { "all": 10 },
+                        "alignment": "BottomStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "sell_header",
+              "type": "Text",
+              "props": { "text": "Sell your car", "fontSize": 22, "color": "#111827" },
+              "style": { "padding": { "horizontal": 16 } }
+            },
+            {
+              "id": "sell_rail",
+              "type": "LazyRow",
+              "props": { "spacing": 14 },
+              "style": { "padding": { "horizontal": 16 }, "width": { "type": "fill" } },
+              "children": [
+                {
+                  "id": "sell_card",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "exact", "value": 168 },
+                    "height": { "type": "exact", "value": 168 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "sell/car" },
+                  "children": [
+                    {
+                      "id": "sell_card_i",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=800&q=80",
+                        "contentDescription": "Sell your car"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "sell_card_t",
+                      "type": "Text",
+                      "props": { "text": "Sell your car", "color": "#FFFFFF", "fontSize": 15 },
+                      "style": {
+                        "background": "#CC2E6148",
+                        "padding": { "all": 10 },
+                        "alignment": "BottomStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "valuation_card",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "exact", "value": 168 },
+                    "height": { "type": "exact", "value": 168 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "sell/valuation" },
+                  "children": [
+                    {
+                      "id": "val_i",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=800&q=80",
+                        "contentDescription": "Valuation"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "val_t",
+                      "type": "Text",
+                      "props": { "text": "Check car valuation", "color": "#FFFFFF", "fontSize": 15 },
+                      "style": {
+                        "background": "#CC2E6148",
+                        "padding": { "all": 10 },
+                        "alignment": "BottomStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "scrap_card",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "exact", "value": 168 },
+                    "height": { "type": "exact", "value": 168 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "openBottomSheet", "sheetId": "scrap_info" },
+                  "children": [
+                    {
+                      "id": "scrap_i",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1486006920555-c77dcf18193c?auto=format&fit=crop&w=800&q=80",
+                        "contentDescription": "Scrap"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "scrap_t",
+                      "type": "Text",
+                      "props": { "text": "Scrap your car", "color": "#FFFFFF", "fontSize": 15 },
+                      "style": {
+                        "background": "#CC2E6148",
+                        "padding": { "all": 10 },
+                        "alignment": "BottomStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "loans_header",
+              "type": "Text",
+              "props": { "text": "Get loans", "fontSize": 22, "color": "#111827" },
+              "style": { "padding": { "horizontal": 16 } }
+            },
+            {
+              "id": "loans_rail",
+              "type": "LazyRow",
+              "props": { "spacing": 18 },
+              "style": { "padding": { "horizontal": 16 }, "width": { "type": "fill" } },
+              "children": [
+                {
+                  "id": "loan_used",
+                  "type": "Column",
+                  "props": { "spacing": 8 },
+                  "style": { "width": { "type": "exact", "value": 110 }, "alignment": "Center" },
+                  "action": { "type": "navigate", "route": "loans/used" },
+                  "children": [
+                    {
+                      "id": "loan_used_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=400&q=80",
+                        "contentDescription": "Used car loan"
+                      },
+                      "style": {
+                        "width": { "type": "exact", "value": 88 },
+                        "height": { "type": "exact", "value": 88 },
+                        "cornerRadius": { "all": 44 },
+                        "border": { "width": 3, "color": "#90CAF9" },
+                        "elevation": 2
+                      }
+                    },
+                    {
+                      "id": "loan_used_t",
+                      "type": "Text",
+                      "props": { "text": "Used car loan", "fontSize": 12, "color": "#111827", "maxLines": 2 }
+                    }
+                  ]
+                },
+                {
+                  "id": "loan_against",
+                  "type": "Column",
+                  "props": { "spacing": 8 },
+                  "style": { "width": { "type": "exact", "value": 110 }, "alignment": "Center" },
+                  "action": { "type": "navigate", "route": "loans/against" },
+                  "children": [
+                    {
+                      "id": "loan_against_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=400&q=80",
+                        "contentDescription": "Loan against car"
+                      },
+                      "style": {
+                        "width": { "type": "exact", "value": 88 },
+                        "height": { "type": "exact", "value": 88 },
+                        "cornerRadius": { "all": 44 },
+                        "border": { "width": 3, "color": "#90CAF9" },
+                        "elevation": 2
+                      }
+                    },
+                    {
+                      "id": "loan_against_t",
+                      "type": "Text",
+                      "props": { "text": "Loan against car", "fontSize": 12, "color": "#111827", "maxLines": 2 }
+                    }
+                  ]
+                },
+                {
+                  "id": "loan_personal",
+                  "type": "Column",
+                  "props": { "spacing": 8 },
+                  "style": { "width": { "type": "exact", "value": 110 }, "alignment": "Center" },
+                  "action": { "type": "navigate", "route": "loans/personal" },
+                  "children": [
+                    {
+                      "id": "loan_personal_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=400&q=80",
+                        "contentDescription": "Personal loan"
+                      },
+                      "style": {
+                        "width": { "type": "exact", "value": 88 },
+                        "height": { "type": "exact", "value": 88 },
+                        "cornerRadius": { "all": 44 },
+                        "border": { "width": 3, "color": "#90CAF9" },
+                        "elevation": 2
+                      }
+                    },
+                    {
+                      "id": "loan_personal_t",
+                      "type": "Text",
+                      "props": { "text": "Personal loan", "fontSize": 12, "color": "#111827", "maxLines": 2 }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "services_header",
+              "type": "Text",
+              "props": { "text": "Car check services", "fontSize": 22, "color": "#111827" },
+              "style": { "padding": { "horizontal": 16 } }
+            },
+            {
+              "id": "services_grid",
+              "type": "Grid",
+              "props": { "columns": 2, "spacing": 12 },
+              "style": {
+                "padding": { "horizontal": 16 },
+                "height": { "type": "exact", "value": 320 },
+                "width": { "type": "fill" }
+              },
+              "children": [
+                {
+                  "id": "svc_pdi",
+                  "type": "Box",
+                  "style": {
+                    "background": "#FFF6EC",
+                    "cornerRadius": { "all": 16 },
+                    "border": { "width": 1, "color": "#E8E0D5" },
+                    "height": { "type": "exact", "value": 140 },
+                    "elevation": 1
+                  },
+                  "action": { "type": "navigate", "route": "services/pdi" },
+                  "children": [
+                    {
+                      "id": "svc_pdi_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1486262715619-67b85e0b08d3?auto=format&fit=crop&w=600&q=80",
+                        "contentDescription": "New car PDI"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 16 }
+                      }
+                    },
+                    {
+                      "id": "svc_pdi_t",
+                      "type": "Text",
+                      "props": { "text": "New car PDI", "fontSize": 14, "color": "#111827" },
+                      "style": {
+                        "background": "#E6FFF6EC",
+                        "padding": { "all": 10 },
+                        "alignment": "TopStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "svc_used",
+                  "type": "Box",
+                  "style": {
+                    "background": "#FFF6EC",
+                    "cornerRadius": { "all": 16 },
+                    "border": { "width": 1, "color": "#E8E0D5" },
+                    "height": { "type": "exact", "value": 140 },
+                    "elevation": 1
+                  },
+                  "action": { "type": "navigate", "route": "services/used-check" },
+                  "children": [
+                    {
+                      "id": "svc_used_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=600&q=80",
+                        "contentDescription": "Used car check"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 16 }
+                      }
+                    },
+                    {
+                      "id": "svc_used_t",
+                      "type": "Text",
+                      "props": { "text": "Used car check", "fontSize": 14, "color": "#111827" },
+                      "style": {
+                        "background": "#E6FFF6EC",
+                        "padding": { "all": 10 },
+                        "alignment": "TopStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "svc_history",
+                  "type": "Box",
+                  "style": {
+                    "background": "#FFF6EC",
+                    "cornerRadius": { "all": 16 },
+                    "height": { "type": "exact", "value": 140 },
+                    "elevation": 1
+                  },
+                  "action": { "type": "navigate", "route": "services/history" },
+                  "children": [
+                    {
+                      "id": "svc_history_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=600&q=80",
+                        "contentDescription": "Vehicle history"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 16 }
+                      }
+                    },
+                    {
+                      "id": "svc_history_t",
+                      "type": "Text",
+                      "props": { "text": "Vehicle history", "fontSize": 14, "color": "#111827" },
+                      "style": {
+                        "background": "#E6FFF6EC",
+                        "padding": { "all": 10 },
+                        "alignment": "TopStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "svc_odo",
+                  "type": "Box",
+                  "style": {
+                    "background": "#FFF6EC",
+                    "cornerRadius": { "all": 16 },
+                    "height": { "type": "exact", "value": 140 },
+                    "elevation": 1
+                  },
+                  "action": { "type": "navigate", "route": "services/odometer" },
+                  "children": [
+                    {
+                      "id": "svc_odo_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1441148345475-f00a2e26c7e2?auto=format&fit=crop&w=600&q=80",
+                        "contentDescription": "Odometer"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 16 }
+                      }
+                    },
+                    {
+                      "id": "svc_odo_t",
+                      "type": "Text",
+                      "props": { "text": "Odometer", "fontSize": 14, "color": "#111827" },
+                      "style": {
+                        "background": "#E6FFF6EC",
+                        "padding": { "all": 10 },
+                        "alignment": "TopStart",
+                        "width": { "type": "fill" }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "loved_header_row",
+              "type": "Row",
+              "props": { "spacing": 8 },
+              "style": {
+                "padding": { "horizontal": 16 },
+                "width": { "type": "fill" },
+                "alignment": "Center"
+              },
+              "children": [
+                {
+                  "id": "loved_title",
+                  "type": "Text",
+                  "props": { "text": "Used cars you'll love", "fontSize": 22, "color": "#111827" },
+                  "style": { "weight": 1 }
+                },
+                {
+                  "id": "loved_view_all",
+                  "type": "Text",
+                  "props": { "text": "View all", "fontSize": 14, "color": "#4B2EFF" },
+                  "action": { "type": "navigate", "route": "cars/loved" }
+                }
+              ]
+            },
+            {
+              "id": "loved_chips",
+              "type": "LazyRow",
+              "props": { "spacing": 8 },
+              "style": { "padding": { "horizontal": 16 }, "width": { "type": "fill" } },
+              "children": [
+                {
+                  "id": "chip_recent",
+                  "type": "Chip",
+                  "props": { "text": "Recently viewed", "selected": true },
+                  "action": { "type": "analytics", "event": "filter_recent" }
+                },
+                {
+                  "id": "chip_hot",
+                  "type": "Chip",
+                  "props": { "text": "Hot deals", "selected": false },
+                  "action": { "type": "analytics", "event": "filter_hot" }
+                }
+              ]
+            },
+            {
+              "id": "car_card",
+              "type": "Column",
+              "props": { "spacing": 8 },
+              "style": {
+                "margin": { "horizontal": 16 },
+                "background": "#FFFFFF",
+                "cornerRadius": { "all": 20 },
+                "elevation": 6,
+                "padding": { "all": 12 },
+                "width": { "type": "fill" }
+              },
+              "action": { "type": "navigate", "route": "car/audi-a4-2022" },
+              "children": [
+                {
+                  "id": "car_img",
+                  "type": "Image",
+                  "props": {
+                    "url": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=1200&q=80",
+                    "contentDescription": "2022 Audi A4"
+                  },
+                  "style": {
+                    "width": { "type": "fill" },
+                    "height": { "type": "exact", "value": 200 },
+                    "cornerRadius": { "all": 14 }
+                  }
+                },
+                {
+                  "id": "car_badge",
+                  "type": "Badge",
+                  "props": { "text": "Cars24 Owned" }
+                },
+                {
+                  "id": "car_title",
+                  "type": "Text",
+                  "props": { "text": "2022 Audi A4", "fontSize": 20, "color": "#111827" }
+                },
+                {
+                  "id": "car_variant",
+                  "type": "Text",
+                  "props": { "text": "40 TFSI PREMIUM PLUS", "fontSize": 13, "color": "#6B7280" }
+                },
+                {
+                  "id": "car_meta",
+                  "type": "Row",
+                  "props": { "spacing": 8 },
+                  "children": [
+                    { "id": "m1", "type": "Chip", "props": { "text": "43,059 km" } },
+                    { "id": "m2", "type": "Chip", "props": { "text": "Petrol" } },
+                    { "id": "m3", "type": "Chip", "props": { "text": "Auto" } },
+                    { "id": "m4", "type": "Chip", "props": { "text": "DL10" } }
+                  ]
+                },
+                {
+                  "id": "car_price",
+                  "type": "Text",
+                  "props": { "text": "₹28.20 lakh", "fontSize": 22, "color": "#111827" }
+                },
+                {
+                  "id": "car_emi",
+                  "type": "Text",
+                  "props": { "text": "EMI ₹48,285/m*", "fontSize": 13, "color": "#6B7280" }
+                }
+              ]
+            },
+            {
+              "id": "manage_header",
+              "type": "Row",
+              "style": {
+                "background": "#002E7A",
+                "padding": { "all": 16 },
+                "width": { "type": "fill" },
+                "alignment": "Center"
+              },
+              "children": [
+                {
+                  "id": "manage_title",
+                  "type": "Text",
+                  "props": { "text": "Manage your vehicle", "fontSize": 18, "color": "#FFFFFF" },
+                  "style": { "weight": 1 }
+                },
+                {
+                  "id": "add_vehicle",
+                  "type": "Button",
+                  "props": { "text": "+ Add vehicle" },
+                  "action": { "type": "openBottomSheet", "sheetId": "add_vehicle" }
+                }
+              ]
+            },
+            {
+              "id": "manage_grid",
+              "type": "Grid",
+              "props": { "columns": 2, "spacing": 12 },
+              "style": {
+                "background": "#002E7A",
+                "padding": { "horizontal": 16, "bottom": 16 },
+                "height": { "type": "exact", "value": 380 },
+                "width": { "type": "fill" }
+              },
+              "children": [
+                {
+                  "id": "mg_challan",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 14 },
+                    "padding": { "all": 10 },
+                    "height": { "type": "exact", "value": 150 },
+                    "elevation": 2
+                  },
+                  "action": { "type": "navigate", "route": "vehicle/challan" },
+                  "children": [
+                    {
+                      "id": "mg_challan_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?auto=format&fit=crop&w=500&q=80",
+                        "contentDescription": "Pay challan"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 90 },
+                        "cornerRadius": { "all": 10 }
+                      }
+                    },
+                    { "id": "mg_challan_t", "type": "Text", "props": { "text": "Pay challan", "fontSize": 14, "color": "#111827" } }
+                  ]
+                },
+                {
+                  "id": "mg_fastag",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 14 },
+                    "padding": { "all": 10 },
+                    "height": { "type": "exact", "value": 150 },
+                    "elevation": 2
+                  },
+                  "action": { "type": "navigate", "route": "vehicle/fastag" },
+                  "children": [
+                    {
+                      "id": "mg_fastag_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1502877338535-766e1452684a?auto=format&fit=crop&w=500&q=80",
+                        "contentDescription": "FASTag"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 90 },
+                        "cornerRadius": { "all": 10 }
+                      }
+                    },
+                    { "id": "mg_fastag_t", "type": "Text", "props": { "text": "Recharge FASTag", "fontSize": 14, "color": "#111827" } }
+                  ]
+                },
+                {
+                  "id": "mg_ins",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 14 },
+                    "padding": { "all": 10 },
+                    "height": { "type": "exact", "value": 150 },
+                    "elevation": 2
+                  },
+                  "action": { "type": "navigate", "route": "vehicle/insurance" },
+                  "children": [
+                    {
+                      "id": "mg_ins_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1494976388531-d1058494cdd8?auto=format&fit=crop&w=500&q=80",
+                        "contentDescription": "Insurance"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 90 },
+                        "cornerRadius": { "all": 10 }
+                      }
+                    },
+                    { "id": "mg_ins_t", "type": "Text", "props": { "text": "Get insurance", "fontSize": 14, "color": "#111827" } }
+                  ]
+                },
+                {
+                  "id": "mg_cash",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 14 },
+                    "padding": { "all": 10 },
+                    "height": { "type": "exact", "value": 150 },
+                    "elevation": 2
+                  },
+                  "action": { "type": "navigate", "route": "vehicle/cash" },
+                  "children": [
+                    {
+                      "id": "mg_cash_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=500&q=80",
+                        "contentDescription": "Cash against car"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 90 },
+                        "cornerRadius": { "all": 10 }
+                      }
+                    },
+                    { "id": "mg_cash_t", "type": "Text", "props": { "text": "Cash against car", "fontSize": 14, "color": "#111827" } }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "promo_orbit",
+              "type": "Box",
+              "style": {
+                "margin": { "horizontal": 16 },
+                "cornerRadius": { "all": 18 },
+                "height": { "type": "exact", "value": 180 },
+                "width": { "type": "fill" },
+                "elevation": 4
+              },
+              "children": [
+                {
+                  "id": "orbit_bg",
+                  "type": "Image",
+                  "props": {
+                    "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=1200&q=80",
+                    "contentDescription": "Orbit promo"
+                  },
+                  "style": {
+                    "width": { "type": "fill" },
+                    "height": { "type": "fill" },
+                    "cornerRadius": { "all": 18 }
+                  }
+                },
+                {
+                  "id": "orbit_col",
+                  "type": "Column",
+                  "props": { "spacing": 8 },
+                  "style": {
+                    "background": "#B3000000",
+                    "padding": { "all": 16 },
+                    "width": { "type": "fill" },
+                    "height": { "type": "fill" },
+                    "cornerRadius": { "all": 18 }
+                  },
+                  "children": [
+                    {
+                      "id": "orbit_title",
+                      "type": "Text",
+                      "props": { "text": "Add your car to Orbit", "fontSize": 20, "color": "#FFFFFF" }
+                    },
+                    {
+                      "id": "orbit_sub",
+                      "type": "Text",
+                      "props": { "text": "Enjoy 3-months Spotify Premium free", "fontSize": 13, "color": "#E5E7EB" }
+                    },
+                    {
+                      "id": "orbit_cta",
+                      "type": "Button",
+                      "props": { "text": "Add car now" },
+                      "action": { "type": "navigate", "route": "orbit/add" }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "showrooms_header",
+              "type": "Text",
+              "props": { "text": "3 showrooms in your city", "fontSize": 20, "color": "#111827" },
+              "style": { "padding": { "horizontal": 16 } }
+            },
+            {
+              "id": "showrooms_rail",
+              "type": "LazyRow",
+              "props": { "spacing": 14 },
+              "style": { "padding": { "horizontal": 16 }, "width": { "type": "fill" } },
+              "children": [
+                {
+                  "id": "showroom_1",
+                  "type": "Column",
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "exact", "value": 300 },
+                    "elevation": 4,
+                    "padding": { "bottom": 12 }
+                  },
+                  "action": { "type": "navigate", "route": "showroom/gaur-city" },
+                  "children": [
+                    {
+                      "id": "sh_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1562519819-016930ada31b?auto=format&fit=crop&w=900&q=80",
+                        "contentDescription": "Showroom"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 140 },
+                        "cornerRadius": { "all": 14 }
+                      }
+                    },
+                    {
+                      "id": "sh_name",
+                      "type": "Text",
+                      "props": { "text": "Gaur City Mall", "fontSize": 17, "color": "#111827" },
+                      "style": { "padding": { "horizontal": 12, "top": 10 } }
+                    },
+                    {
+                      "id": "sh_addr",
+                      "type": "Text",
+                      "props": { "text": "Sector 4, Greater Noida", "fontSize": 12, "color": "#6B7280" },
+                      "style": { "padding": { "horizontal": 12 } }
+                    },
+                    {
+                      "id": "sh_dir",
+                      "type": "Text",
+                      "props": { "text": "6.3 km away · Get directions", "fontSize": 12, "color": "#4B2EFF" },
+                      "style": { "padding": { "horizontal": 12 } },
+                      "action": { "type": "navigate", "route": "maps/showroom/gaur-city" }
+                    },
+                    {
+                      "id": "sh_actions",
+                      "type": "Row",
+                      "props": { "spacing": 8 },
+                      "style": { "padding": { "horizontal": 12, "top": 8 } },
+                      "children": [
+                        {
+                          "id": "sh_call",
+                          "type": "Button",
+                          "props": { "text": "Call us" },
+                          "style": { "weight": 1 },
+                          "action": { "type": "navigate", "route": "tel:showroom" }
+                        },
+                        {
+                          "id": "sh_view",
+                          "type": "Button",
+                          "props": { "text": "View" },
+                          "style": { "weight": 1 },
+                          "action": { "type": "navigate", "route": "showroom/gaur-city" }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "trending_header",
+              "type": "Row",
+              "style": {
+                "padding": { "horizontal": 16 },
+                "width": { "type": "fill" },
+                "alignment": "Center"
+              },
+              "children": [
+                {
+                  "id": "trending_title",
+                  "type": "Text",
+                  "props": { "text": "Trending new cars", "fontSize": 20, "color": "#111827" },
+                  "style": { "weight": 1 }
+                },
+                {
+                  "id": "trending_all",
+                  "type": "Text",
+                  "props": { "text": "View all", "fontSize": 14, "color": "#4B2EFF" },
+                  "action": { "type": "navigate", "route": "cars/trending" }
+                }
+              ]
+            },
+            {
+              "id": "trending_rail",
+              "type": "LazyRow",
+              "props": { "spacing": 14 },
+              "style": { "padding": { "horizontal": 16 }, "width": { "type": "fill" } },
+              "children": [
+                {
+                  "id": "trend_1",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 18 },
+                    "padding": { "all": 10 },
+                    "width": { "type": "exact", "value": 200 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "car/seltos" },
+                  "children": [
+                    { "id": "t1_name", "type": "Text", "props": { "text": "Seltos", "fontSize": 18, "color": "#111827" } },
+                    { "id": "t1_brand", "type": "Text", "props": { "text": "Kia", "fontSize": 13, "color": "#6B7280" } },
+                    {
+                      "id": "t1_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1606664515524-ed2f786a0bd6?auto=format&fit=crop&w=700&q=80",
+                        "contentDescription": "Seltos"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 110 },
+                        "cornerRadius": { "all": 12 }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trend_2",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 18 },
+                    "padding": { "all": 10 },
+                    "width": { "type": "exact", "value": 200 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "car/creta" },
+                  "children": [
+                    { "id": "t2_name", "type": "Text", "props": { "text": "Creta", "fontSize": 18, "color": "#111827" } },
+                    { "id": "t2_brand", "type": "Text", "props": { "text": "Hyundai", "fontSize": 13, "color": "#6B7280" } },
+                    {
+                      "id": "t2_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1549317661-bd32c8ce0db2?auto=format&fit=crop&w=700&q=80",
+                        "contentDescription": "Creta"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 110 },
+                        "cornerRadius": { "all": 12 }
+                      }
+                    }
+                  ]
+                },
+                {
+                  "id": "trend_3",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#FFFFFF",
+                    "cornerRadius": { "all": 18 },
+                    "padding": { "all": 10 },
+                    "width": { "type": "exact", "value": 200 },
+                    "elevation": 3
+                  },
+                  "action": { "type": "navigate", "route": "car/xuv700" },
+                  "children": [
+                    { "id": "t3_name", "type": "Text", "props": { "text": "XUV700", "fontSize": 18, "color": "#111827" } },
+                    { "id": "t3_brand", "type": "Text", "props": { "text": "Mahindra", "fontSize": 13, "color": "#6B7280" } },
+                    {
+                      "id": "t3_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=700&q=80",
+                        "contentDescription": "XUV700"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "exact", "value": 110 },
+                        "cornerRadius": { "all": 12 }
+                      }
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "promo_carousel",
+              "type": "Carousel",
+              "style": {
+                "margin": { "horizontal": 16 },
+                "height": { "type": "exact", "value": 190 },
+                "width": { "type": "fill" }
+              },
+              "children": [
+                {
+                  "id": "promo_return",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "fill" },
+                    "height": { "type": "fill" }
+                  },
+                  "children": [
+                    {
+                      "id": "pr_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=80",
+                        "contentDescription": "30 day return"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "pr_copy",
+                      "type": "Column",
+                      "props": { "spacing": 8 },
+                      "style": {
+                        "background": "#B35E35B1",
+                        "padding": { "all": 16 },
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      },
+                      "children": [
+                        {
+                          "id": "pr_badge",
+                          "type": "Text",
+                          "props": { "text": "30 DAY RETURN GUARANTEE", "fontSize": 12, "color": "#C8E6C9" }
+                        },
+                        {
+                          "id": "pr_title",
+                          "type": "Text",
+                          "props": { "text": "We take it back as easily as we deliver it", "fontSize": 17, "color": "#FFFFFF" }
+                        },
+                        {
+                          "id": "pr_cta",
+                          "type": "Button",
+                          "props": { "text": "Know more" },
+                          "action": { "type": "navigate", "route": "promo/return" }
+                        }
+                      ]
+                    }
+                  ]
+                },
+                {
+                  "id": "promo_crashfree",
+                  "type": "Box",
+                  "style": {
+                    "cornerRadius": { "all": 18 },
+                    "width": { "type": "fill" },
+                    "height": { "type": "fill" }
+                  },
+                  "children": [
+                    {
+                      "id": "cf_img",
+                      "type": "Image",
+                      "props": {
+                        "url": "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=1200&q=80",
+                        "contentDescription": "Crashfree India"
+                      },
+                      "style": {
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      }
+                    },
+                    {
+                      "id": "cf_copy",
+                      "type": "Column",
+                      "props": { "spacing": 8 },
+                      "style": {
+                        "background": "#B34527A0",
+                        "padding": { "all": 16 },
+                        "width": { "type": "fill" },
+                        "height": { "type": "fill" },
+                        "cornerRadius": { "all": 18 }
+                      },
+                      "children": [
+                        {
+                          "id": "cf_over",
+                          "type": "Text",
+                          "props": { "text": "CRASHFREE INDIA", "fontSize": 12, "color": "#FFE082" }
+                        },
+                        {
+                          "id": "cf_title",
+                          "type": "Text",
+                          "props": { "text": "Control. Judgment. Patience.", "fontSize": 18, "color": "#FFFFFF" }
+                        },
+                        {
+                          "id": "cf_cta",
+                          "type": "Button",
+                          "props": { "text": "Explore now" },
+                          "action": { "type": "navigate", "route": "promo/crashfree" }
+                        }
+                      ]
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "id": "unknown_demo",
+              "type": "FutureWidget",
+              "props": {
+                "note": "Server sent a type this client does not implement yet"
+              },
+              "metadata": {
+                "serverType": "FutureWidget",
+                "reason": "assignment_fallback_demo",
+                "message": "Graceful degradation — page continues rendering"
+              },
+              "style": {
+                "margin": { "horizontal": 16, "vertical": 8 },
+                "width": { "type": "fill" }
+              }
+            },
+            {
+              "id": "brand_strip",
+              "type": "Box",
+              "style": {
+                "height": { "type": "exact", "value": 160 },
+                "width": { "type": "fill" }
+              },
+              "children": [
+                {
+                  "id": "brand_bg",
+                  "type": "Image",
+                  "props": {
+                    "url": "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1400&q=80",
+                    "contentDescription": "Brand"
+                  },
+                  "style": {
+                    "width": { "type": "fill" },
+                    "height": { "type": "fill" }
+                  }
+                },
+                {
+                  "id": "brand_copy",
+                  "type": "Column",
+                  "props": { "spacing": 6 },
+                  "style": {
+                    "background": "#B34B2EFF",
+                    "padding": { "all": 28 },
+                    "width": { "type": "fill" },
+                    "height": { "type": "fill" },
+                    "alignment": "Center"
+                  },
+                  "children": [
+                    {
+                      "id": "brand_hero",
+                      "type": "Text",
+                      "props": { "text": "better drives, better lives", "fontSize": 26, "color": "#FFFFFF" }
+                    },
+                    {
+                      "id": "brand_sub",
+                      "type": "Text",
+                      "props": { "text": "Made with love in Gurugram", "fontSize": 13, "color": "#FFFFFF" }
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "bottom_nav",
+          "type": "Row",
+          "style": {
+            "background": "#FFFFFF",
+            "padding": { "vertical": 10, "horizontal": 4 },
+            "width": { "type": "fill" },
+            "elevation": 8,
+            "border": { "width": 1, "color": "#E5E7EB" }
+          },
+          "children": [
+            {
+              "id": "nav_home",
+              "type": "Column",
+              "style": { "weight": 1, "alignment": "Center" },
+              "action": { "type": "navigate", "route": "tab/home" },
+              "children": [
+                { "id": "nav_home_i", "type": "Icon", "props": { "name": "home", "tint": "#4B2EFF" } },
+                { "id": "nav_home_t", "type": "Text", "props": { "text": "Home", "fontSize": 11, "color": "#4B2EFF" } }
+              ]
+            },
+            {
+              "id": "nav_activity",
+              "type": "Column",
+              "style": { "weight": 1, "alignment": "Center" },
+              "action": { "type": "navigate", "route": "tab/activity" },
+              "children": [
+                { "id": "nav_activity_i", "type": "Icon", "props": { "name": "info", "tint": "#9CA3AF" } },
+                { "id": "nav_activity_t", "type": "Text", "props": { "text": "Activity", "fontSize": 11, "color": "#9CA3AF" } }
+              ]
+            },
+            {
+              "id": "nav_garage",
+              "type": "Column",
+              "style": { "weight": 1, "alignment": "Center" },
+              "action": { "type": "navigate", "route": "tab/garage" },
+              "children": [
+                { "id": "nav_garage_i", "type": "Icon", "props": { "name": "star", "tint": "#9CA3AF" } },
+                { "id": "nav_garage_t", "type": "Text", "props": { "text": "My Garage", "fontSize": 11, "color": "#9CA3AF" } }
+              ]
+            },
+            {
+              "id": "nav_showrooms",
+              "type": "Column",
+              "style": { "weight": 1, "alignment": "Center" },
+              "action": { "type": "navigate", "route": "tab/showrooms" },
+              "children": [
+                { "id": "nav_showrooms_i", "type": "Icon", "props": { "name": "menu", "tint": "#9CA3AF" } },
+                { "id": "nav_showrooms_t", "type": "Text", "props": { "text": "Showrooms", "fontSize": 11, "color": "#9CA3AF" } }
+              ]
+            },
+            {
+              "id": "nav_explore",
+              "type": "Column",
+              "style": { "weight": 1, "alignment": "Center" },
+              "action": { "type": "navigate", "route": "tab/explore" },
+              "children": [
+                { "id": "nav_explore_i", "type": "Icon", "props": { "name": "search", "tint": "#9CA3AF" } },
+                { "id": "nav_explore_t", "type": "Text", "props": { "text": "Explore", "fontSize": 11, "color": "#9CA3AF" } }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
